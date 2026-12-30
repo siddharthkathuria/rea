@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laddoo, the desktop dog</title>
+    <meta
+      name="claude:search"
+      content="Website for Laddoo, a small 3D dog who lives on your computer desktop and does tasks when you talk or type. Visitors throw him a ball, pick one of six breeds, try commands on a pretend desktop, and build a skill to teach him. Bright park look with blue sky, green lawn and tennis-ball yellow. A desktop pet, virtual assistant and app landing page."
+    />
+    <meta
+      name="description"
+      content="A small 3D dog who lives on your desktop and does things when you ask."
+    />
+    <meta name="theme-color" content="#a9dcf5" />
+    <link rel="stylesheet" href="./site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header id="top">
+      <a class="logo" href="#home">Laddoo</a>
+      <nav aria-label="Main">
+        <a href="#try">Try him</a><a href="#tricks">Tricks</a
+        ><a href="#teach">Teach</a><a href="#price">Price</a
+        ><a href="#faq">Questions</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section id="home" class="hero">
+        <svg
+          class="hills"
+          viewBox="0 0 1440 420"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            data-drift="26"
+            fill="#8ccfae"
+            d="M0 210C180 120 330 130 520 190S900 110 1130 150s230 60 310 40v230H0z"
+          />
+          <path
+            data-drift="14"
+            fill="#55a56b"
+            d="M0 260c220-70 420-50 660 0s520 20 780-50v210H0z"
+          />
+          <path
+            fill="#2c7a45"
+            d="M0 320c300-60 560-50 800-22s440 20 640-20v142H0z"
+          />
+        </svg>
+        <div class="cloud one" data-drift="40" aria-hidden="true"></div>
+        <div class="cloud two" data-drift="60" aria-hidden="true"></div>
+        <div class="pitch">
+          <h1>A good dog for your desktop.</h1>
+          <p>
+            Laddoo sits on top of your windows. Ask out loud or type, and he
+            opens, reminds, drafts and looks things up, then goes back to his
+            nap.
+          </p>
+          <div class="row">
+            <a class="btn ball wn-press" data-magnet href="#try"
+              ><span>Try him in this page</span></a
+            ><a class="btn line wn-press" href="#price"
+              ><span>See the price</span></a
+            >
+          </div>
+        </div>
+        <canvas
+          id="park"
+          role="img"
+          aria-label="A 3D dog standing on a lawn"
+        ></canvas>
+        <button id="throw" class="throw wn-press" type="button">
+          <span>Throw the ball</span>
+        </button>
+      </section>
+
+      <section class="pack" aria-labelledby="pack-title">
+        <h2 id="pack-title">Pick your dog. Swap whenever.</h2>
+        <div id="pack" class="wn-spot"></div>
+      </section>
+
+      <section id="try" class="try">
+        <div class="head">
+          <h2>Give him something to do.</h2>
+          <p>
+            This is a pretend desktop, so nothing on your computer changes. The
+            dog understands the same sentences as the real app.
+          </p>
+        </div>
+        <div id="desk" class="desk">
+          <div class="bar">
+            <b id="bar-app">Laddoo</b><span>File</span><span>Edit</span
+            ><span>View</span><span id="bar-timer" class="right" hidden></span
+            ><time id="bar-time" class="right"></time>
+          </div>
+          <div id="windows"></div>
+          <div id="say" class="say" role="status" aria-live="polite">
+            <p></p>
+            <div class="choices"></div>
+          </div>
+          <canvas
+            id="pet"
+            role="img"
+            aria-label="Your dog on the pretend desktop"
+          ></canvas>
+          <form id="command" autocomplete="off">
+            <input
+              id="ask"
+              type="text"
+              maxlength="400"
+              placeholder="Remind me in 10 seconds to stretch"
+              aria-label="Tell the dog what to do"
+            /><button class="wn-press" aria-label="Send" id="go"></button>
+          </form>
+        </div>
+        <div id="chips" class="chips" aria-label="Things to try"></div>
+      </section>
+
+      <section id="tricks" class="tricks">
+        <h2>What he already knows</h2>
+        <div class="board">
+          <div
+            id="trick-list"
+            role="tablist"
+            aria-label="Tricks"
+            aria-orientation="vertical"
+          ></div>
+          <div id="trick-stage" class="wn-stage" role="tabpanel"></div>
+        </div>
+      </section>
+
+      <section class="care">
+        <div class="bowl">
+          <div class="glass">
+            <svg viewBox="0 0 420 250" aria-hidden="true">
+              <defs>
+                <clipPath id="inside">
+                  <path
+                    d="M52 62h316l-26 146a26 26 0 0 1-26 22H104a26 26 0 0 1-26-22z"
+                  />
+                </clipPath>
+              </defs>
+              <path
+                fill="#cf2a28"
+                d="M30 48h360l-32 176a30 30 0 0 1-30 26H92a30 30 0 0 1-30-26z"
+              />
+              <g clip-path="url(#inside)">
+                <path fill="#8f1a19" d="M40 50h340v200H40z" />
+                <path
+                  id="level"
+                  fill="#a9dcf5"
+                  d="M-420 14c70-16 140 16 210 0s140-16 210 0 140 16 210 0 140-16 210 0v280H-420z"
+                />
+              </g>
+              <ellipse cx="210" cy="50" rx="182" ry="12" fill="#e4504d" />
+            </svg>
+          </div>
+          <div>
+            <h2>His bowl fills when you drink.</h2>
+            <p>
+              He nudges you through the day. Tap once per glass and watch the
+              bowl.
+            </p>
+            <p class="tally"><span id="glasses"></span> of 8 glasses</p>
+            <div class="row">
+              <button id="drink" class="btn wn-press" type="button">
+                <span>I drank one</span></button
+              ><button id="empty" class="btn line wn-press" type="button">
+                <span>Start over</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="walk">
+          <h2>He asks for a walk before your back does.</h2>
+          <p>
+            He counts the minutes you've been at the screen without a break. You
+            choose how long is too long.
+          </p>
+          <label for="stretch"
+            >Remind me after <output id="stretch-out">60 minutes</output></label
+          ><input
+            id="stretch"
+            type="range"
+            min="30"
+            max="120"
+            step="30"
+            value="60"
+          />
+          <div id="lane" class="lane" aria-hidden="true"></div>
+          <p class="fine">
+            A sample morning, 9 am to 1 pm. Each paw is a walk he asks for.
+          </p>
+        </div>
+      </section>
+
+      <section id="teach" class="teach">
+        <div class="head">
+          <h2>Teach him your routine.</h2>
+          <p>
+            Build a skill here, or let Claude or any other AI write one. He can
+            only do these steps. A skill can't send, delete or read anything.
+          </p>
+        </div>
+        <div class="card">
+          <label for="phrase">When I say</label
+          ><input
+            id="phrase"
+            class="field"
+            maxlength="80"
+            value="start my morning"
+          />
+          <p class="label">he does this, in order</p>
+          <ul id="steps" class="wn-list"></ul>
+          <form id="add-step" class="row">
+            <select id="kind" class="field" aria-label="Kind of step"></select
+            ><input
+              id="value"
+              class="field"
+              maxlength="200"
+              aria-label="Step detail"
+              placeholder="Figma"
+            /><button class="btn small wn-press"><span>Add step</span></button>
+          </form>
+          <p id="step-error" class="error" role="alert"></p>
+          <div class="row">
+            <button id="run-skill" type="button" class="btn ball wn-press">
+              <span>Try it on the desktop</span></button
+            ><button id="copy-skill" type="button" class="btn line wn-press">
+              <span>Copy the skill</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="privacy">
+        <h2>What stays, what leaves</h2>
+        <div class="two">
+          <div>
+            <h3>Stays on your computer</h3>
+            <ul>
+              <li>Your voice. It becomes text on your machine.</li>
+              <li>Meeting notes, reminders and screen time.</li>
+              <li>Your skills and settings.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Goes online</h3>
+            <ul>
+              <li>Weather, sent as a city name.</li>
+              <li>Searches, sites and maps you ask him to open.</li>
+              <li>One download, so he can learn to hear.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Always asks first</h3>
+            <ul>
+              <li>
+                Messages. He writes the draft, you choose the chat and press
+                send.
+              </li>
+              <li>
+                The microphone. It stays off until you press the key or switch
+                on his name.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="price" class="price">
+        <div class="ticket">
+          <div>
+            <h2>One dog, one price.</h2>
+            <ul id="includes"></ul>
+          </div>
+          <div class="stub">
+            <p class="amount"><span id="amount"></span></p>
+            <p>
+              paid once <span id="sample" class="sample">sample price</span>
+            </p>
+            <p id="sale"></p>
+            <a class="btn wn-press" id="buy" data-magnet href="#try"
+              ><span>Try him first</span></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq">
+        <h2>Fair questions</h2>
+        <div id="questions"></div>
+      </section>
+    </main>
+    <footer>
+      <img
+        src="../assets/laddoo.webp"
+        alt=""
+        width="360"
+        height="360"
+        loading="lazy"
+      />
+      <p>Stay. Good dog.</p>
+      <nav aria-label="Footer">
+        <a href="#home">Home</a><a href="#try">Try him</a
+        ><a href="#teach">Teach</a><a href="#price">Price</a
+        ><a href="#faq">Questions</a>
+      </nav>
+    </footer>
+    <nav class="gm-bar" id="dock" aria-label="Sections"></nav>
+    <script type="module" src="./site.js"></script>
+  </body>
+</html>

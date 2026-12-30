@@ -1,0 +1,164 @@
+@import "../ui/base.css";
+@import "../ui/motion.css";
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+}
+#dog {
+  position: absolute;
+  left: 40px;
+  bottom: 0;
+  width: 300px;
+  height: 300px;
+  cursor: grab;
+  touch-action: none;
+}
+#dog:active {
+  cursor: grabbing;
+}
+.bubble {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 296px;
+  width: fit-content;
+  max-width: 330px;
+  margin: 0 auto;
+  padding: 14px 18px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(10 40 25 / 0.22);
+  font-weight: 550;
+  line-height: 1.38;
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  transform-origin: 50% 110%;
+  transition:
+    opacity 0.18s,
+    transform 0.4s var(--spring);
+  pointer-events: none;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  background: #fff;
+  border-radius: 0 0 6px 0;
+  rotate: 45deg;
+  z-index: -1;
+}
+.bubble.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.bubble blockquote {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--sky-light);
+  font-weight: 450;
+  max-height: 74px;
+  overflow: auto;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.choices:not(:empty) {
+  margin-top: 12px;
+}
+.choices button {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 99px;
+  font-weight: 650;
+  font-size: 15px;
+  background: var(--sky-light);
+}
+.choices button.yes {
+  background: var(--ball);
+}
+.ask {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 56px;
+  padding: 6px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(10 40 25 / 0.28);
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+  transition:
+    opacity 0.18s,
+    transform 0.35s var(--out);
+}
+.ask.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.ask input {
+  flex: 1;
+  height: 44px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 16px;
+  user-select: text;
+}
+.round {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sky-light);
+}
+.round.go {
+  background: var(--ink);
+  color: #fff;
+}
+#mic {
+  position: relative;
+}
+#mic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--red);
+  opacity: 0.28;
+  scale: var(--loud, 1);
+  z-index: -1;
+}
+#mic[aria-pressed="true"] {
+  background: var(--red);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .ask {
+    transform: none;
+    transition: opacity 0.12s;
+  }
+  #mic::before {
+    display: none;
+  }
+}

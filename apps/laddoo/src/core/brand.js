@@ -1,0 +1,20 @@
+export const brand = {
+  name: "Laddoo",
+  wake: [
+    "laddoo",
+    "laddu",
+    "ladoo",
+    "ladu",
+    "lado",
+    "laddo",
+    "la do",
+    "lad do",
+    "lad you",
+  ],
+  tagline: "A good dog for your desktop.",
+  price: "$19",
+  priceIsSample: true,
+  checkoutUrl: "",
+  downloadUrl: "",
+  supportEmail: "",
+};

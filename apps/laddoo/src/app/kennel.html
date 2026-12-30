@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'"
+    />
+    <title>Kennel</title>
+    <link rel="stylesheet" href="./kennel.css" />
+  </head>
+  <body>
+    <header>
+      <h1 id="title">Kennel</h1>
+      <div
+        class="wn-tabs"
+        id="tabs"
+        role="tablist"
+        aria-label="Kennel sections"
+      >
+        <span class="wn-ind"></span>
+        <button role="tab" aria-selected="true">Today</button
+        ><button role="tab">Dogs</button><button role="tab">Skills</button
+        ><button role="tab">Notes</button><button role="tab">Settings</button>
+      </div>
+    </header>
+    <main id="stage" class="wn-stage"></main>
+    <script type="module" src="./kennel.js"></script>
+  </body>
+</html>

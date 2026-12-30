@@ -1,0 +1,182 @@
+@import "@fontsource/bagel-fat-one/latin-400.css";
+@import "@fontsource-variable/onest/wght.css";
+
+:root {
+  color-scheme: light;
+  --sky: #a9dcf5;
+  --sky-light: #dff3fc;
+  --lawn: #2c7a45;
+  --lawn-deep: #1c5b33;
+  --night: #0f2e1d;
+  --ball: #d8ee3a;
+  --red: #cf2a28;
+  --ink: #10271b;
+  --soft: #47604f;
+  --line: #cfe0d2;
+  --paper: #ffffff;
+  --accent: var(--red);
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --move: cubic-bezier(0.65, 0, 0.35, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --display: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Onest Variable", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  font: 16px/1.5 var(--body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.04;
+  margin: 0;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+svg.icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 99px;
+  font-weight: 650;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+}
+.btn.ball {
+  background: var(--ball);
+  color: var(--ink);
+}
+.btn.line {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.btn.small {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.field {
+  min-height: 48px;
+  width: 100%;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: #fff;
+  transition: border-color 0.2s;
+}
+.field:focus {
+  outline: 0;
+  border-color: var(--ink);
+}
+.toast {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 10px 8px 20px;
+  min-height: 52px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  translate: -50% 0;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.4s var(--out);
+}
+.toast.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.toast button {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 99px;
+  background: var(--ball);
+  color: var(--ink);
+  font-weight: 650;
+}
+.toast button[hidden] {
+  display: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: opacity 0.15s;
+    transform: none;
+  }
+}

@@ -1,0 +1,300 @@
+:root {
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --accent: #2f49d1;
+}
+
+.wn-press {
+  scale: 1;
+  translate: 0 0;
+  transition:
+    scale 0.4s var(--spring),
+    translate 0.5s var(--spring),
+    background-color 0.2s;
+}
+.wn-press:active {
+  scale: 0.94;
+  transition-duration: 0.1s, 0.5s, 0.1s;
+}
+.wn-press.is-near,
+.wn-press.is-near > span {
+  transition:
+    scale 0.4s var(--spring),
+    translate 0.15s ease-out;
+}
+.wn-press > span {
+  display: inline-block;
+  transition: translate 0.5s var(--spring);
+}
+
+.wn-tabs {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+}
+.wn-tabs > [role="tab"] {
+  flex: 1;
+  transition: color 0.3s;
+}
+.wn-ind {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  border-radius: 99px;
+  transition:
+    transform 0.35s var(--out),
+    width 0.35s var(--out);
+}
+
+.wn-stage {
+  display: grid;
+  overflow: clip;
+}
+.wn-stage > * {
+  grid-area: 1/1;
+  min-width: 0;
+}
+
+.wn-num {
+  display: inline-flex;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.wn-num > i {
+  font-style: normal;
+  height: 1.1em;
+  overflow: clip;
+}
+.wn-num b {
+  display: block;
+  font-weight: inherit;
+  transition: transform 0.8s var(--out);
+}
+.wn-num b > span {
+  display: block;
+  height: 1.1em;
+}
+.wn-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wn-grid {
+  transition: opacity 0.3s;
+}
+.wn-grid[inert] {
+  opacity: 0.35;
+}
+
+.wn-spot > * {
+  position: relative;
+  isolation: isolate;
+}
+.wn-spot > *::before,
+.wn-spot > *::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.wn-spot > *::before {
+  z-index: -1;
+  background: radial-gradient(
+    220px at var(--x) var(--y),
+    color-mix(in srgb, var(--glow, #5b6cff) 45%, transparent),
+    transparent
+  );
+}
+.wn-spot > *::after {
+  padding: 1px;
+  background: radial-gradient(
+    260px at var(--x) var(--y),
+    var(--glow, #8c98ff),
+    transparent
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.wn-spot.is-lit > *::before,
+.wn-spot.is-lit > *::after {
+  opacity: 1;
+}
+
+.wn-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+.wn-icon line {
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition:
+    transform 0.35s var(--out),
+    opacity 0.2s;
+}
+.wn-menu line:nth-child(1) {
+  transform: translate(12px, 6px) rotate(0);
+}
+.wn-menu line:nth-child(2) {
+  transform: translate(12px, 12px) scaleX(1);
+}
+.wn-menu line:nth-child(3) {
+  transform: translate(12px, 18px) rotate(0);
+}
+[aria-expanded="true"] > .wn-menu line:nth-child(1) {
+  transform: translate(12px, 12px) rotate(45deg);
+}
+[aria-expanded="true"] > .wn-menu line:nth-child(2) {
+  transform: translate(12px, 12px) scaleX(0);
+  opacity: 0;
+}
+[aria-expanded="true"] > .wn-menu line:nth-child(3) {
+  transform: translate(12px, 12px) rotate(-45deg);
+}
+.wn-plus line:nth-child(1) {
+  transform: translate(12px, 12px) rotate(0) scaleX(1);
+}
+.wn-plus line:nth-child(2) {
+  transform: translate(12px, 12px) rotate(90deg) scaleX(1);
+}
+[aria-pressed="true"] > .wn-plus line:nth-child(1) {
+  transform: translate(7.5px, 14.75px) rotate(42deg) scaleX(0.48);
+}
+[aria-pressed="true"] > .wn-plus line:nth-child(2) {
+  transform: translate(14.5px, 12px) rotate(132deg) scaleX(0.96);
+}
+.wn-play {
+  position: relative;
+}
+.wn-play i {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transition: clip-path 0.35s var(--out);
+}
+.wn-play i:first-child {
+  clip-path: polygon(28% 15%, 56.5% 32.5%, 56.5% 67.5%, 28% 85%);
+}
+.wn-play i:last-child {
+  clip-path: polygon(56% 32.5%, 84% 50%, 84% 50%, 56% 67.5%);
+}
+[aria-pressed="true"] > .wn-play i:first-child {
+  clip-path: polygon(26% 18%, 43% 18%, 43% 82%, 26% 82%);
+}
+[aria-pressed="true"] > .wn-play i:last-child {
+  clip-path: polygon(57% 18%, 74% 18%, 74% 82%, 57% 82%);
+}
+
+.wn-grow {
+  display: inline-grid;
+  grid-template-columns: auto 0fr;
+  align-items: center;
+  transition:
+    grid-template-columns 0.3s var(--out),
+    background-color 0.2s,
+    color 0.2s;
+}
+.wn-grow > span {
+  min-width: 0;
+  overflow: clip;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.wn-grow em {
+  font-style: normal;
+  white-space: nowrap;
+  padding-inline: 8px 4px;
+}
+.wn-grow:hover,
+.wn-grow:focus-visible {
+  grid-template-columns: auto 1fr;
+}
+.wn-grow:hover > span,
+.wn-grow:focus-visible > span {
+  opacity: 1;
+}
+@media (hover: none) {
+  .wn-grow {
+    grid-template-columns: auto 1fr;
+  }
+  .wn-grow > span {
+    opacity: 1;
+  }
+}
+
+.wn-list {
+  position: relative;
+}
+.wn-list > * {
+  translate: 0 0;
+  rotate: 0deg;
+  scale: 1;
+  transition:
+    translate 0.3s var(--out),
+    rotate 0.3s var(--out),
+    scale 0.3s var(--out),
+    box-shadow 0.3s,
+    background-color 0.3s;
+}
+.wn-list > .is-up {
+  z-index: 2;
+  position: relative;
+  background: #fff;
+  box-shadow: 0 10px 24px #0003;
+}
+.wn-list > .is-drag {
+  rotate: -1.5deg;
+  scale: 1.03;
+  transition:
+    rotate 0.2s,
+    scale 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+  user-select: none;
+}
+.wn-handle {
+  touch-action: none;
+  cursor: grab;
+}
+
+.wn-drawer {
+  transform: translateX(-101%);
+  visibility: hidden;
+  transition:
+    transform 0.45s var(--out),
+    visibility 0s 0.45s;
+}
+.wn-drawer.is-open {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="wn-"],
+  [class*="wn-"] *,
+  [class*="wn-"]::before,
+  [class*="wn-"]::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+  .wn-press:active {
+    scale: 1;
+    filter: brightness(1.25);
+  }
+}
+[data-motion="off"] :is([class*="wn-"], [class*="wn-"] *) {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}

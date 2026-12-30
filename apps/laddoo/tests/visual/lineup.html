@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8" /><title>Lineup</title>
+<style>
+  body {
+    margin: 0;
+    background: #9bd0ee;
+    display: grid;
+    grid-template-columns: repeat(4, 300px);
+  }
+  canvas {
+    width: 300px;
+    height: 300px;
+  }
+</style>
+<script type="module">
+  import { DogStage } from "../../src/ui/dog3d.js";
+  import { dogs } from "../../src/core/dogs.js";
+  const add = (breed, setup) => {
+    const c = document.createElement("canvas");
+    document.body.append(c);
+    const s = new DogStage(c, { breed, view: 1.25, height: 1.02 });
+    setup?.(s.dog);
+  };
+  dogs.forEach((dog) => add(dog.id));
+  add("laddoo", (d) => d.play("sit"));
+  add("laddoo", (d) => d.play("sleep"));
+  add("biscuit", (d) => {
+    d.walk(true);
+    d.face(1.4);
+  });
+  add("kaalu", (d) => d.play("sit"));
+  add("sheru", (d) => {
+    d.face(0);
+  });
+  add("laddoo", (d) => {
+    d.face(-1.5);
+  });
+</script>
