@@ -46,9 +46,14 @@ anywhere.
 `npm run test:site` drive the real app and website and need Playwright.
 Set `VOICE_WAV` to a recording to include speech in the app check.
 
+## The barks
+
+Each dog has his own real bark, in `src/assets/barks`. One bark is an answer, a softer higher one is a question, and three are a reminder. Switch them off in the kennel under Settings. The recordings are public domain (CC0) and come from Freesound through the FSD50K collection: 420448, 413544, 100032, 372526, 264332, 381799 and 372523.
+
 ## Limits today
 
 - Not yet run on a real Mac. The app was checked in Electron on Linux.
 - Hearing is English only.
+- He keeps quiet while he takes meeting notes, so barks don't land in the call.
 - Meeting notes hear your microphone, not the other side of a call through headphones.
 - Dark mode works on the Mac only.

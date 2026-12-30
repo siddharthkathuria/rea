@@ -1,3 +1,4 @@
+import { barkFor } from "../core/bark.js";
 import { think } from "../core/brain.js";
 import { sayDuration } from "../core/time.js";
 import { DogStage } from "../ui/dog3d.js";
@@ -12,7 +13,7 @@ const el = (tag, className, text) => {
 const clock = (seconds) =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
-export function openDesk({ breed, skills, onWater }) {
+export function openDesk({ breed, skills, voice, onWater }) {
   const $ = (id) => document.getElementById(id);
   const [desk, windows, say, barApp, barTimer, barTime] = [
     "desk",
@@ -29,12 +30,19 @@ export function openDesk({ breed, skills, onWater }) {
     ground: false,
   });
   const { dog } = stage;
+  const sound = $("bar-sound");
+  sound.innerHTML = icon("sound");
+  sound.onclick = () => {
+    voice.mute(voice.on);
+    sound.setAttribute("aria-pressed", voice.on);
+    voice.play("reply");
+  };
   const started = Date.now();
   let layer = 1;
   let timers = [];
   let hide;
 
-  function speak(text, options = []) {
+  function speak(text, options = [], sticky = false) {
     say.firstElementChild.textContent = text;
     say.lastElementChild.replaceChildren(
       ...options.map(([label, act]) =>
@@ -49,6 +57,7 @@ export function openDesk({ breed, skills, onWater }) {
     );
     say.classList.add("is-on");
     if (!dog.action) dog.play("talk");
+    voice.play(barkFor({ text, sticky, confirm: options.length > 0 }));
     clearTimeout(hide);
     if (!options.length)
       hide = setTimeout(
@@ -207,7 +216,16 @@ export function openDesk({ breed, skills, onWater }) {
       dog.play("bark");
       speak(
         `Woof! Time's up: ${due.map((timer) => (timer.label === "Timer" ? sayDuration(timer.seconds) : timer.label)).join(", ")}.`,
-        [["Good boy", () => dog.play("dance")]],
+        [
+          [
+            "Good boy",
+            () => {
+              dog.play("dance");
+              voice.play("happy");
+            },
+          ],
+        ],
+        true,
       );
     }
   }, 250);

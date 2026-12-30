@@ -70,6 +70,7 @@ export class Ears {
     this.onLevel = onLevel;
     this.jobs = new Map();
     this.next = 0;
+    this.deaf = () => false;
   }
 
   hear(audio) {
@@ -116,7 +117,9 @@ export class Ears {
     if (this.ticket !== ticket) return;
     const node = new AudioWorkletNode(context, "mic");
     node.port.onmessage = ({ data }) => {
-      if (this.ticket === ticket) phrases.push(data);
+      if (this.ticket !== ticket) return;
+      if (this.deaf()) phrases.reset();
+      else phrases.push(data);
     };
     context.createMediaStreamSource(stream).connect(node);
   }

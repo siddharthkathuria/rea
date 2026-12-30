@@ -292,11 +292,37 @@ h3 {
 .bar time {
   margin-left: auto;
 }
+#bar-sound {
+  position: relative;
+  margin-left: 0;
+  order: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+#bar-sound::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+#bar-sound .icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+#bar-sound[aria-pressed="false"] {
+  opacity: 0.55;
+}
+#bar-sound[aria-pressed="false"] .wave {
+  visibility: hidden;
+}
 #bar-timer:not([hidden]) {
   margin-left: auto;
   font-weight: 700;
 }
-#bar-timer:not([hidden]) + time {
+#bar-timer:not([hidden]) ~ time {
   margin-left: 0;
 }
 .win {

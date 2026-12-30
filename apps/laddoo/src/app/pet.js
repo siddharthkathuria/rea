@@ -1,4 +1,6 @@
+import { barkFor } from "../core/bark.js";
 import { stripWake } from "../core/brain.js";
+import { Bark } from "../ui/bark.js";
 import { DogStage } from "../ui/dog3d.js";
 import { Ears } from "../ui/ears.js";
 import { icon } from "../ui/icons.js";
@@ -26,6 +28,7 @@ const stage = new DogStage(canvas, {
   ground: false,
 });
 const { dog } = stage;
+const voice = new Bark(state.dog);
 let hide;
 let nap;
 let mode = "off";
@@ -38,9 +41,18 @@ function wake() {
   nap = setTimeout(() => dog.play("sleep"), 6 * 60000);
 }
 
-function speak({ text, sticky, confirm, draft: message, water }) {
+const writing = () => state.notes.some((note) => !note.ended);
+
+function bark(kind) {
+  voice.mute(!state.settings.bark || writing());
+  voice.play(kind);
+}
+
+function speak({ text, sticky, confirm, draft: message, water, hush }) {
   wake();
-  if (!dog.action) dog.play("talk");
+  const kind = barkFor({ text, sticky, confirm, water });
+  if (!dog.action) dog.play(kind === "alert" ? "bark" : "talk");
+  if (!hush) bark(kind);
   words.textContent = text;
   draft.hidden = !message;
   draft.textContent = message ?? "";
@@ -74,7 +86,16 @@ function speak({ text, sticky, confirm, draft: message, water }) {
           button("Later"),
         ]
       : sticky
-        ? [button("Good boy", () => dog.play("dance"), true)]
+        ? [
+            button(
+              "Good boy",
+              () => {
+                dog.play("dance");
+                bark("happy");
+              },
+              true,
+            ),
+          ]
         : [];
   choices.replaceChildren(...list);
   bubble.classList.add("is-on");
@@ -105,11 +126,13 @@ const ears = new Ears({
     if (part < 1)
       speak({
         text: `Learning to hear. ${Math.round(part * 100)}% of a one-time download.`,
+        hush: true,
       });
   },
   onLevel: (loud) =>
     mic.style.setProperty("--loud", 1 + Math.min(0.55, loud * 6)),
 });
+ears.deaf = () => Date.now() < voice.until;
 
 function listenOff() {
   clearTimeout(listenEnd);
@@ -122,10 +145,10 @@ function listenOff() {
 
 async function onPhrase(audio) {
   const single = mode === "once";
-  const notes = state.notes.some((note) => !note.ended);
+  const notes = writing();
   if (single) {
     listenOff();
-    speak({ text: "Let me think." });
+    speak({ text: "Let me think.", hush: true });
   }
   try {
     const heard = await ears.hear(audio);
@@ -186,7 +209,7 @@ function listenOnce() {
 function tune() {
   if (mode === "once") return;
   const wanted =
-    state.settings.listen === "name" || state.notes.some((note) => !note.ended);
+    state.settings.listen === "name" || writing();
   if (wanted && mode === "off") listen("always");
   if (!wanted && mode === "always") listenOff();
 }
@@ -260,11 +283,14 @@ addEventListener("blur", () => {
 });
 
 laddoo.onState((next) => {
-  if (next.dog !== state.dog) {
-    stage.dog.setBreed(next.dog);
-    dog.play("jump");
-  }
+  const fresh = next.dog !== state.dog;
   state = next;
+  if (fresh) {
+    stage.dog.setBreed(next.dog);
+    voice.breed = next.dog;
+    dog.play("jump");
+    bark("happy");
+  }
   tune();
 });
 laddoo.onSay(speak);

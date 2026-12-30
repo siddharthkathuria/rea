@@ -488,6 +488,7 @@ function settingsView() {
         ["name", `When I say “Hey ${state.brand.name}”`],
       ]),
     ],
+    ["bark", "He barks when he talks", flip("bark")],
     ["wander", "He may walk around", flip("wander")],
     ["launchAtLogin", "Start with the computer", flip("launchAtLogin")],
   ];

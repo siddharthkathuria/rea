@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { barkFor, patterns } from "../src/core/bark.js";
 import { stripWake, think } from "../src/core/brain.js";
 import { tickScreen, freshDay, today } from "../src/core/day.js";
 import {
@@ -212,4 +213,14 @@ test("the pug named Google never gets in the way of Google", () => {
   assert.match(act("open google maps")[0].url, /google\.com\/maps$/);
   for (const text of ["Hey Google, sit", "Google, sit", "ok google sit"])
     assert.deepEqual(act(text), act("sit"));
+});
+
+test("each bark means something", () => {
+  assert.equal(barkFor({ text: "Opening Figma." }), "reply");
+  assert.equal(barkFor({ text: "Which city?" }), "ask");
+  assert.equal(barkFor({ text: "I don't know that trick yet." }), "ask");
+  assert.equal(barkFor({ text: "Draft ready.", confirm: "1" }), "ask");
+  assert.equal(barkFor({ text: "Time's up.", sticky: true }), "alert");
+  assert.equal(barkFor({ text: "Water?", water: true }), "alert");
+  assert.equal(patterns.alert.length, 3);
 });

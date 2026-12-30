@@ -118,6 +118,30 @@ async function main() {
     await until(async () => (await opened()).length === 2, "draft opens");
     assert.equal((await opened())[1], "https://wa.me/?text=Cake%20is%20ready");
 
+    await pet.evaluate(() => {
+      window.barks = 0;
+      const { start } = AudioBufferSourceNode.prototype;
+      AudioBufferSourceNode.prototype.start = function (...when) {
+        window.barks += 1;
+        return start.apply(this, when);
+      };
+    });
+    const barks = () => pet.evaluate(() => window.barks);
+    await pause(2200);
+    await run("sit");
+    await until(async () => (await barks()) === 1, "one bark for an answer");
+    await pause(900);
+    await kennel.evaluate(() => window.laddoo.setSetting("bark", false));
+    await until(async () => !(await state()).settings.bark, "barks go off");
+    await run("jump");
+    await pause(700);
+    assert.equal(await barks(), 1, "no bark when barks are off");
+    await kennel.evaluate(() => window.laddoo.setSetting("bark", true));
+    await until(async () => (await state()).settings.bark, "barks come back");
+    await run("set a timer for 1 second");
+    await until(async () => (await barks()) >= 5, "three barks for a timer");
+    await pause(1800);
+
     await run("I drank a glass of water");
     assert.equal((await state()).day.glasses, 1);
     await run("open Nonexistent Thing");

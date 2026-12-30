@@ -137,6 +137,7 @@ const webPreferences = {
   sandbox: true,
   spellcheck: false,
   backgroundThrottling: false,
+  autoplayPolicy: "no-user-gesture-required",
 };
 
 function home() {
@@ -378,6 +379,7 @@ const settingRules = {
       ? Math.round(Number(value))
       : null,
   wander: (value) => Boolean(value),
+  bark: (value) => Boolean(value),
   listen: (value) => (["off", "name"].includes(value) ? value : null),
   launchAtLogin: (value) => Boolean(value),
 };

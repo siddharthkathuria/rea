@@ -1,6 +1,7 @@
 import { brand } from "../core/brand.js";
 import { dogs } from "../core/dogs.js";
 import { checkSkill, starterSkills, stepKinds } from "../core/skills.js";
+import { Bark } from "../ui/bark.js";
 import { bendBar } from "../ui/bendbar.js";
 import { icon } from "../ui/icons.js";
 import {
@@ -15,6 +16,7 @@ import { toast } from "../ui/toast.js";
 import { openDesk } from "./desk.js";
 import { openPark } from "./park.js";
 
+const voice = new Bark("laddoo");
 const portraits = import.meta.glob("../assets/*.webp", {
   eager: true,
   import: "default",
@@ -49,6 +51,7 @@ let desk;
 try {
   park = openPark($("park"), "laddoo");
   desk = openDesk({
+    voice,
     breed: "laddoo",
     skills: () => [skill, ...starterSkills],
     onWater: (count) => pour(glasses + count),
@@ -92,6 +95,8 @@ $("pack").append(
         pet?.setBreed(dog.id);
         pet?.play("jump");
       }
+      voice.breed = dog.id;
+      voice.play("happy");
       toast(`${dog.name}: ${dog.mood.toLowerCase()}`);
     };
     return button;
@@ -131,7 +136,7 @@ const tricks = [
   [
     "Remember for you",
     "Remind me at 5:30 pm to call the bank",
-    "He barks when it's time. If your computer was off, he tells you what you missed.",
+    "He barks three times when it's time. If your computer was off, he tells you what you missed.",
     "kaalu",
   ],
   [

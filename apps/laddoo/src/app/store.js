@@ -14,6 +14,7 @@ const defaults = () => ({
     breakAfter: 60,
     goal: 8,
     wander: true,
+    bark: true,
     listen: "off",
     launchAtLogin: false,
   },
