@@ -101,7 +101,7 @@ export const dogs = [
   },
   {
     id: "pug",
-    name: "Pug",
+    name: "Google",
     breed: "Real-life Pug",
     mood: "Real fur, real smile",
     photo: true,

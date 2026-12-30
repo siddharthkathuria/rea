@@ -205,3 +205,11 @@ test("a photo dog lies down, sits and strides the way he faces", () => {
   assert.equal(pose({ ...still, walk: 1, stride: 4 }).name, "walk");
   assert.equal(pose({ ...still, walk: 1, angle: 0.2 }), null);
 });
+
+test("the pug named Google never gets in the way of Google", () => {
+  assert.match(act("google pugs")[0].url, /google\.com\/search\?q=pugs$/);
+  assert.equal(act("open google")[0].url, "https://www.google.com");
+  assert.match(act("open google maps")[0].url, /google\.com\/maps$/);
+  for (const text of ["Hey Google, sit", "Google, sit", "ok google sit"])
+    assert.deepEqual(act(text), act("sit"));
+});

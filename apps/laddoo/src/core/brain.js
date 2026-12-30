@@ -73,6 +73,12 @@ export function stripWake(text) {
     : { woken: false, text: text.trim() };
 }
 
+const stripPug = (text) =>
+  text.replace(
+    /^\W*(?:(?:hey|hi|ok|okay|hello)\W+google\b\W*|google\s*[,:!]\s*)(?=\w)/i,
+    "",
+  );
+
 const rules = [
   [
     /^(?:roast me|insult me|make fun of me)$/i,
@@ -277,7 +283,9 @@ export function think(
   input,
   { skills = [], now = new Date(), random = Math.random } = {},
 ) {
-  const text = tidy(stripWake(String(input).slice(0, 400)).text);
+  const text = tidy(
+    stripPug(stripWake(String(input).slice(0, 400)).text),
+  );
   if (!text) return { say: "I'm listening.", do: [], understood: true };
   const context = { now, random };
   const skill = skills.find((item) =>
