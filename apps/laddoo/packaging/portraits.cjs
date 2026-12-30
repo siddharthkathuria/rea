@@ -15,7 +15,7 @@ async function main() {
     document.body.append(canvas);
     const stage = new DogStage(canvas, { view: 1.3, height: 1.05, ground: false });
     stage.shown = false;
-    return dogs.map(({ id }) => [id, stage.portrait(id, 360)]);
+    return dogs.filter((dog) => !dog.photo).map(({ id }) => [id, stage.portrait(id, 360)]);
   });
   mkdirSync(assets, { recursive: true });
   for (const [id, url] of shots) writeFileSync(join(assets, `${id}.webp`), Buffer.from(url.split(",")[1], "base64"));

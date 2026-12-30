@@ -9,6 +9,7 @@ import {
   upsertSkill,
 } from "../src/core/skills.js";
 import { findClock, findDuration } from "../src/core/time.js";
+import { pose, turnFrame } from "../src/core/turn.js";
 import { forecast } from "../src/core/weather.js";
 
 const act = (text, options) => think(text, { random: () => 0, ...options }).do;
@@ -178,4 +179,29 @@ test("weather reads the forecast and survives an unknown place", async () => {
     (await forecast({ place: "Zzz" }, fake([{}]))).say,
     /couldn't find/,
   );
+});
+
+test("a photo dog shows the picture for the way he faces", () => {
+  const quarter = Math.PI / 2;
+  assert.equal(turnFrame(0), 2);
+  assert.equal(turnFrame(quarter), 20);
+  assert.equal(turnFrame(-quarter), 8);
+  assert.equal(turnFrame(Math.PI), 14);
+  assert.equal(turnFrame(0.14, 2), 2);
+  assert.equal(turnFrame(0.2, 2), 1);
+  assert.equal(turnFrame(0.6, 23), 0);
+});
+
+test("a photo dog lies down, sits and strides the way he faces", () => {
+  const still = { sit: 0, sleep: 0, walk: 0, angle: 1.4, stride: 0 };
+  assert.equal(pose(still), null);
+  assert.deepEqual(pose({ ...still, sleep: 1, angle: -1 }), {
+    name: "sleep",
+    flip: true,
+  });
+  assert.deepEqual(pose({ ...still, sit: 1 }), { name: "sit", flip: false });
+  assert.equal(pose({ ...still, sit: 1, turning: true }), null);
+  assert.equal(pose({ ...still, walk: 1, stride: 1 }).name, "side");
+  assert.equal(pose({ ...still, walk: 1, stride: 4 }).name, "walk");
+  assert.equal(pose({ ...still, walk: 1, angle: 0.2 }), null);
 });

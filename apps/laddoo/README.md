@@ -22,7 +22,8 @@ Developer account to sign and notarize it.
 ## Change the name, price or links
 
 Edit `src/core/brand.js`. `priceIsSample` shows the "sample price" tag. Add a
-`checkoutUrl` to turn on the buy button. The six dogs are in `src/core/dogs.js`.
+`checkoutUrl` to turn on the buy button. The seven dogs are in `src/core/dogs.js`.
+A dog with `photo: true` is drawn from the pictures in `src/assets/photo/<id>/`.
 The website headline and page text are in `src/site/index.html`.
 
 ## The website

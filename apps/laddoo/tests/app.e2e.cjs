@@ -158,6 +158,17 @@ async function main() {
       });
     }
 
+    await kennel.getByRole("button", { name: /Real-life Pug/ }).click();
+    await until(async () => (await state()).dog === "pug", "photo dog lives");
+    if (shots) {
+      await pause(1500);
+      await kennel.screenshot({ path: join(shots, "kennel-pug.png") });
+      await pet.screenshot({
+        path: join(shots, "pet-pug.png"),
+        omitBackground: true,
+      });
+    }
+
     await kennel.getByRole("tab", { name: "Skills" }).click();
     const box = kennel.getByRole("textbox", { name: "Skill to teach" });
     await box.fill(

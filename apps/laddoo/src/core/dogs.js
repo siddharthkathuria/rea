@@ -99,6 +99,13 @@ export const dogs = [
     collar: "#e5542b",
     blaze: true,
   },
+  {
+    id: "pug",
+    name: "Pug",
+    breed: "Real-life Pug",
+    mood: "Real fur, real smile",
+    photo: true,
+  },
 ];
 
 export const dogById = (id) => dogs.find((dog) => dog.id === id) ?? dogs[0];

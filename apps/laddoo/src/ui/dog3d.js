@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { dogById } from "../core/dogs.js";
+import { PhotoBody } from "./photodog.js";
 
 const ease = (t) => t * t * (3 - 2 * t);
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -279,7 +280,14 @@ export class Dog {
       if (node.geometry && node.geometry !== ball) node.geometry.dispose();
       node.material?.dispose?.();
     });
+    this.photo?.dispose();
+    this.photo = null;
+    this.parts = null;
     this.root.clear();
+    if (dog.photo) {
+      this.photo = new PhotoBody(this.root, id);
+      return;
+    }
     const skins = {
       coat: fur(dog.coat),
       belly: fur(dog.belly),
@@ -466,7 +474,6 @@ export class Dog {
   }
 
   update(dt) {
-    const { body, torso, legs, tail, neck, head, jaw, lids, ears } = this.parts;
     const { mood, want, gaze, base } = this;
     this.time += dt;
     const t = this.time;
@@ -527,6 +534,11 @@ export class Dog {
       if (p >= 1) this.action = null;
     }
 
+    if (this.photo) {
+      this.photo.update(this, { lift, turn, roll, mouth, squash, tilt }, dt);
+      return;
+    }
+    const { body, torso, legs, tail, neck, head, jaw, lids, ears } = this.parts;
     const { sit, sleep, walk } = mood;
     const down = sleep * base.legHeight * 0.86;
     const breath = Math.sin(t * (sleep > 0.5 ? 1.5 : 2.6)) * 0.014;

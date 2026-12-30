@@ -353,7 +353,7 @@ if (brand.checkoutUrl) {
   $("buy").firstElementChild.textContent = "Bring him home";
 }
 $("includes").innerHTML = [
-  "All six dogs",
+  "All seven dogs",
   "Every trick on this page",
   "As many skills as you teach him",
   "Voice that runs on your computer",
